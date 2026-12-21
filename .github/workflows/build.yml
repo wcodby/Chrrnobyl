@@ -21,6 +21,10 @@ jobs:
         run: |
           unzip -o pokolenie.zip -d app
           cd app
+          pip install -q yt-dlp || true
+          if yt-dlp --flat-playlist -J "https://www.youtube.com/playlist?list=UUZbfpyM7nkzQ-oOMrqitpbQ" > list.json; then
+            node -e 'const d=require("./list.json");require("fs").writeFileSync("www/videos.js","window.VIDEOS="+JSON.stringify(d.entries.map(e=>({id:e.id,title:e.title}))))'
+          fi
           npm install
           npx cap add android
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
